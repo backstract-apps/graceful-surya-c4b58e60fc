@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: graceful-surya-c4b58e60fc-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: graceful-surya-c4b58e60fc
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

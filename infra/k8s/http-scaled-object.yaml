@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: graceful-surya-c4b58e60fc-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-16f457-coll-7d0a2d40a6f841ba81cc9e9717ec0ce5/ # e.g. /infallible-naveen-... graceful-surya-c4b58e60fc/
+  scaleTargetRef:
+    name: graceful-surya-c4b58e60fc-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: graceful-surya-c4b58e60fc-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
